@@ -210,9 +210,9 @@ final class DemoController extends Controller
                 // There is no better way to do this ATM...
                 $existingUsernameMessage = "Argument 'userCreateStruct' is invalid: User with provided login already exists";
                 if ($e->getMessage() === $existingUsernameMessage) {
-                    // Search for the first ezuser field type in content type
+                    // Search for the first ibexa_user field type in content type
                     foreach ($userCreateStruct->contentType->getFieldDefinitions() as $fieldDefinition) {
-                        if ($fieldDefinition->fieldTypeIdentifier === 'ezuser') {
+                        if ($fieldDefinition->fieldTypeIdentifier === 'ibexa_user') {
                             $userFieldDefinition = $fieldDefinition;
 
                             break;
@@ -221,7 +221,7 @@ final class DemoController extends Controller
 
                     // UserService validates for this, but it happens AFTER existing username validation
                     if (!isset($userFieldDefinition)) {
-                        throw new RuntimeException("Could not find 'ezuser' field.");
+                        throw new RuntimeException("Could not find 'ibexa_user' field.");
                     }
 
                     $form->get($userFieldDefinition->identifier)->addError(

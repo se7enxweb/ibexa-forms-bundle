@@ -1,104 +1,104 @@
 services:
-    netgen.ibexa_forms.form.fieldtype_handler.ezimage:
+    netgen.ibexa_forms.form.fieldtype_handler.ibexa_image:
         class: Netgen\Bundle\IbexaFormsBundle\Form\FieldTypeHandler\Image
         tags:
-            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ezimage }
+            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ibexa_image }
 
-    netgen.ibexa_forms.form.fieldtype_handler.ezstring:
+    netgen.ibexa_forms.form.fieldtype_handler.ibexa_string:
         class: Netgen\Bundle\IbexaFormsBundle\Form\FieldTypeHandler\TextLine
         tags:
-            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ezstring }
+            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ibexa_string }
 
-    netgen.ibexa_forms.form.fieldtype_handler.eztext:
+    netgen.ibexa_forms.form.fieldtype_handler.ibexa_text:
         class: Netgen\Bundle\IbexaFormsBundle\Form\FieldTypeHandler\TextBlock
         tags:
-            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: eztext }
+            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ibexa_text }
 
-    netgen.ibexa_forms.form.fieldtype_handler.ezuser:
+    netgen.ibexa_forms.form.fieldtype_handler.ibexa_user:
         class: Netgen\Bundle\IbexaFormsBundle\Form\FieldTypeHandler\User
         tags:
-            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ezuser }
+            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ibexa_user }
 
-    netgen.ibexa_forms.form.fieldtype_handler.ezemail:
+    netgen.ibexa_forms.form.fieldtype_handler.ibexa_email:
         class: Netgen\Bundle\IbexaFormsBundle\Form\FieldTypeHandler\Email
         tags:
-            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ezemail }
+            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ibexa_email }
 
-    netgen.ibexa_forms.form.fieldtype_handler.ezselection:
+    netgen.ibexa_forms.form.fieldtype_handler.ibexa_selection:
         class: Netgen\Bundle\IbexaFormsBundle\Form\FieldTypeHandler\Selection
         tags:
-            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ezselection }
+            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ibexa_selection }
 
-    netgen.ibexa_forms.form.fieldtype_handler.ezboolean:
+    netgen.ibexa_forms.form.fieldtype_handler.ibexa_boolean:
         class: Netgen\Bundle\IbexaFormsBundle\Form\FieldTypeHandler\Checkbox
         arguments: [ "@Ibexa\\Core\\Helper\\FieldHelper" ]
         tags:
-            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ezboolean }
+            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ibexa_boolean }
 
-    netgen.ibexa_forms.form.fieldtype_handler.ezdate:
+    netgen.ibexa_forms.form.fieldtype_handler.ibexa_date:
         class: Netgen\Bundle\IbexaFormsBundle\Form\FieldTypeHandler\Date
         tags:
-            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ezdate }
+            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ibexa_date }
 
-    netgen.ibexa_forms.form.fieldtype_handler.ezdatetime:
+    netgen.ibexa_forms.form.fieldtype_handler.ibexa_datetime:
         class: Netgen\Bundle\IbexaFormsBundle\Form\FieldTypeHandler\DateAndTime
         tags:
-            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ezdatetime }
+            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ibexa_datetime }
 
-    netgen.ibexa_forms.form.fieldtype_handler.ezinteger:
+    netgen.ibexa_forms.form.fieldtype_handler.ibexa_integer:
         class: Netgen\Bundle\IbexaFormsBundle\Form\FieldTypeHandler\IntegerHandler
         arguments: [ "@Ibexa\\Core\\Helper\\FieldHelper" ]
         tags:
-            - {name: netgen.ibexa_forms.form.fieldtype_handler, alias: ezinteger}
+            - {name: netgen.ibexa_forms.form.fieldtype_handler, alias: ibexa_integer}
 
-    netgen.ibexa_forms.form.fieldtype_handler.ezfloat:
+    netgen.ibexa_forms.form.fieldtype_handler.ibexa_float:
         class: Netgen\Bundle\IbexaFormsBundle\Form\FieldTypeHandler\FloatHandler
         arguments: [ "@Ibexa\\Core\\Helper\\FieldHelper" ]
         tags:
-            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ezfloat }
+            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ibexa_float }
 
-    netgen.ibexa_forms.form.fieldtype_handler.ezurl:
+    netgen.ibexa_forms.form.fieldtype_handler.ibexa_url:
         class: Netgen\Bundle\IbexaFormsBundle\Form\FieldTypeHandler\Url
         tags:
-            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ezurl }
+            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ibexa_url }
 
-    netgen.ibexa_forms.form.fieldtype_handler.ezcountry:
+    netgen.ibexa_forms.form.fieldtype_handler.ibexa_country:
         class: Netgen\Bundle\IbexaFormsBundle\Form\FieldTypeHandler\Country
         arguments:
             - "%ibexa.field_type.country.data%"
         tags:
-            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ezcountry }
+            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ibexa_country }
 
-    netgen.ibexa_forms.form.fieldtype_handler.eztime:
+    netgen.ibexa_forms.form.fieldtype_handler.ibexa_time:
         class: Netgen\Bundle\IbexaFormsBundle\Form\FieldTypeHandler\Time
         tags:
-            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: eztime }
+            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ibexa_time }
 
-    netgen.ibexa_forms.form.fieldtype_handler.ezisbn:
+    netgen.ibexa_forms.form.fieldtype_handler.ibexa_isbn:
         class: Netgen\Bundle\IbexaFormsBundle\Form\FieldTypeHandler\Isbn
         tags:
-            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ezisbn }
+            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ibexa_isbn }
 
-    netgen.ibexa_forms.form.fieldtype_handler.ezbinaryfile:
+    netgen.ibexa_forms.form.fieldtype_handler.ibexa_binaryfile:
         class: Netgen\Bundle\IbexaFormsBundle\Form\FieldTypeHandler\BinaryFile
         tags:
-            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ezbinaryfile }
+            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ibexa_binaryfile }
 
-    netgen.ibexa_forms.form.fieldtype_handler.ezgmaplocation:
+    netgen.ibexa_forms.form.fieldtype_handler.ibexa_gmap_location:
         class: Netgen\Bundle\IbexaFormsBundle\Form\FieldTypeHandler\MapLocation
         tags:
-            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ezgmaplocation }
+            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ibexa_gmap_location }
 
-    netgen.ibexa_forms.form.fieldtype_handler.ezobjectrelation:
+    netgen.ibexa_forms.form.fieldtype_handler.ibexa_object_relation:
         class: Netgen\Bundle\IbexaFormsBundle\Form\FieldTypeHandler\Relation
         arguments:
           - "@ibexa.api.repository"
         tags:
-            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ezobjectrelation }
+            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ibexa_object_relation }
 
-    netgen.ibexa_forms.form.fieldtype_handler.ezobjectrelationlist:
+    netgen.ibexa_forms.form.fieldtype_handler.ibexa_object_relation_list:
         class: Netgen\Bundle\IbexaFormsBundle\Form\FieldTypeHandler\RelationList
         arguments:
           - "@ibexa.api.repository"
         tags:
-            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ezobjectrelationlist }
+            - { name: netgen.ibexa_forms.form.fieldtype_handler, alias: ibexa_object_relation_list }

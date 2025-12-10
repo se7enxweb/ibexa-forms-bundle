@@ -44,8 +44,8 @@ final class UpdateUserMapperTest extends TestCase
             ->getMock();
 
         $this->registry = new FieldTypeHandlerRegistry();
-        $this->registry->register('eztext', $this->handler);
-        $this->registry->register('ezuser', $this->handler);
+        $this->registry->register('ibexa_text', $this->handler);
+        $this->registry->register('ibexa_user', $this->handler);
 
         $this->mapper = new UpdateUserMapper($this->registry, $this->propertyAccessor);
     }
@@ -66,7 +66,7 @@ final class UpdateUserMapperTest extends TestCase
                             [
                                 'id' => 123,
                                 'identifier' => 'name',
-                                'fieldTypeIdentifier' => 'eztext',
+                                'fieldTypeIdentifier' => 'ibexa_text',
                                 'defaultValue' => new TextLineValue('Some name'),
                             ]
                         ),
@@ -140,7 +140,7 @@ final class UpdateUserMapperTest extends TestCase
                             [
                                 'id' => 123,
                                 'identifier' => 'name',
-                                'fieldTypeIdentifier' => 'ezuser',
+                                'fieldTypeIdentifier' => 'ibexa_user',
                                 'defaultValue' => new TextLineValue('Some name'),
                             ]
                         ),
@@ -213,7 +213,7 @@ final class UpdateUserMapperTest extends TestCase
                             [
                                 'id' => 123,
                                 'identifier' => 'test',
-                                'fieldTypeIdentifier' => 'ezuser',
+                                'fieldTypeIdentifier' => 'ibexa_user',
                                 'defaultValue' => new TextLineValue('Some name'),
                             ]
                         ),
@@ -276,7 +276,7 @@ final class UpdateUserMapperTest extends TestCase
                             [
                                 'id' => 123,
                                 'identifier' => 'name',
-                                'fieldTypeIdentifier' => 'eztext',
+                                'fieldTypeIdentifier' => 'ibexa_text',
                                 'defaultValue' => new TextLineValue('Some name'),
                             ]
                         ),
@@ -355,7 +355,7 @@ final class UpdateUserMapperTest extends TestCase
                             [
                                 'id' => 123,
                                 'identifier' => 'name',
-                                'fieldTypeIdentifier' => 'ezuser',
+                                'fieldTypeIdentifier' => 'ibexa_user',
                                 'defaultValue' => new TextLineValue('Some name'),
                             ]
                         ),
@@ -442,7 +442,7 @@ final class UpdateUserMapperTest extends TestCase
                             [
                                 'id' => 123,
                                 'identifier' => 'test',
-                                'fieldTypeIdentifier' => 'eztext',
+                                'fieldTypeIdentifier' => 'ibexa_text',
                                 'defaultValue' => new TextLineValue('Some name'),
                             ]
                         ),
@@ -511,7 +511,7 @@ final class UpdateUserMapperTest extends TestCase
                             [
                                 'id' => 123,
                                 'identifier' => 'name',
-                                'fieldTypeIdentifier' => 'eztext',
+                                'fieldTypeIdentifier' => 'ibexa_text',
                                 'defaultValue' => new TextLineValue('Some name'),
                             ]
                         ),

@@ -61,9 +61,9 @@ final class CreateUserMapper extends DataMapper
         $handler = $this->fieldTypeHandlerRegistry->get($fieldTypeIdentifier);
         $convertedData = $handler->convertFieldValueFromForm($form->getData());
 
-        // 'ezuser' is an exceptional case, here we need to map form data to the properties
+        // 'ibexa_user' is an exceptional case, here we need to map form data to the properties
         // in the UserCreateStruct
-        if ($fieldTypeIdentifier === 'ezuser') {
+        if ($fieldTypeIdentifier === 'ibexa_user') {
             $userCreateStruct->login = $convertedData['username'];
             $userCreateStruct->email = $convertedData['email'];
             $userCreateStruct->password = $convertedData['password'] ?? null;

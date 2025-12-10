@@ -62,8 +62,8 @@ final class UpdateContentType extends AbstractContentType
         $builder->setDataMapper($this->dataMapper);
 
         foreach ($contentType->getFieldDefinitions() as $fieldDefinition) {
-            // Users can't be created through Content, if ezuser field is found we simply skip it
-            if ($fieldDefinition->fieldTypeIdentifier === 'ezuser') {
+            // Users can't be created through Content, if ibexa_user field is found we simply skip it
+            if ($fieldDefinition->fieldTypeIdentifier === 'ibexa_user') {
                 continue;
             }
 

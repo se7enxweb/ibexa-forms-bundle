@@ -49,7 +49,7 @@ final class CreateContentMapperTest extends TestCase
             ->getMock();
 
         $this->registry = new FieldTypeHandlerRegistry();
-        $this->registry->register('eztext', $this->handler);
+        $this->registry->register('ibexa_text', $this->handler);
 
         $this->mapper = new CreateContentMapper($this->registry, $this->propertyAccessor);
     }
@@ -79,7 +79,7 @@ final class CreateContentMapperTest extends TestCase
                             [
                                 'id' => 123,
                                 'identifier' => 'test',
-                                'fieldTypeIdentifier' => 'eztext',
+                                'fieldTypeIdentifier' => 'ibexa_text',
                                 'defaultValue' => new Value('Some name'),
                             ]
                         ),
@@ -130,7 +130,7 @@ final class CreateContentMapperTest extends TestCase
                             [
                                 'id' => 123,
                                 'identifier' => 'name',
-                                'fieldTypeIdentifier' => 'eztext',
+                                'fieldTypeIdentifier' => 'ibexa_text',
                                 'defaultValue' => new Value('Some name'),
                             ]
                         ),
@@ -244,7 +244,7 @@ final class CreateContentMapperTest extends TestCase
                             [
                                 'id' => 123,
                                 'identifier' => 'name',
-                                'fieldTypeIdentifier' => 'eztext',
+                                'fieldTypeIdentifier' => 'ibexa_text',
                                 'defaultValue' => new Value('Some name'),
                             ]
                         ),
@@ -320,7 +320,7 @@ final class CreateContentMapperTest extends TestCase
                             [
                                 'id' => 123,
                                 'identifier' => 'test',
-                                'fieldTypeIdentifier' => 'eztext',
+                                'fieldTypeIdentifier' => 'ibexa_text',
                                 'defaultValue' => new Value('Some name'),
                             ]
                         ),

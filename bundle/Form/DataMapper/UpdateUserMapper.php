@@ -39,7 +39,7 @@ final class UpdateUserMapper extends DataMapper
 
         // For user we can update only email and password.
         // Only email is set as it doesn't make sense to set the password to the form.
-        if ($fieldTypeIdentifier === 'ezuser') {
+        if ($fieldTypeIdentifier === 'ibexa_user') {
             $form->setData(
                 [
                     'email' => $user->email,
@@ -81,8 +81,8 @@ final class UpdateUserMapper extends DataMapper
         $handler = $this->fieldTypeHandlerRegistry->get($fieldTypeIdentifier);
         $formData = $form->getData();
 
-        // For ezuser we need to map form data to the properties in the UserUpdateStruct
-        if ($fieldTypeIdentifier === 'ezuser') {
+        // For ibexa_user we need to map form data to the properties in the UserUpdateStruct
+        if ($fieldTypeIdentifier === 'ibexa_user') {
             $convertedData = $handler->convertFieldValueFromForm($formData);
 
             $userUpdateStruct->email = $convertedData['email'];

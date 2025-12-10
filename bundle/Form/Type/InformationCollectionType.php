@@ -67,7 +67,7 @@ final class InformationCollectionType extends AbstractContentType
         $builder->setDataMapper($this->dataMapper);
 
         foreach ($contentType->getFieldDefinitions() as $fieldDefinition) {
-            if ($fieldDefinition->fieldTypeIdentifier === 'ezuser') {
+            if ($fieldDefinition->fieldTypeIdentifier === 'ibexa_user') {
                 continue;
             }
 

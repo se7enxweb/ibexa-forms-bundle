@@ -180,7 +180,7 @@ final class InformationCollectionTypeTest extends TestCase
                             [
                                 'id' => 123,
                                 'identifier' => 'identifier',
-                                'fieldTypeIdentifier' => 'ezuser',
+                                'fieldTypeIdentifier' => 'ibexa_user',
                                 'isInfoCollector' => false,
                             ]
                         ),

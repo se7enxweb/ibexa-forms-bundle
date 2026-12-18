@@ -1,5 +1,5 @@
 {
-    "name": "netgen/ibexa-forms-bundle",
+    "name": "se7enxweb/ibexa-forms-bundle",
     "description": "Integration of Symfony's Form component with Ibexa Platform Public API",
     "type": "ibexa-bundle",
     "license": "GPL-2.0-only",
@@ -18,15 +18,15 @@
         }
     ],
     "require": {
-        "symfony/config": "^7.3",
-        "symfony/dependency-injection": "^7.3",
-        "symfony/form": "^7.3",
-        "symfony/http-foundation": "^7.3",
-        "symfony/http-kernel": "^7.3",
-        "symfony/options-resolver": "^7.3",
-        "symfony/property-access": "^7.3",
-        "symfony/validator": "^7.3",
-        "ibexa/core": "^5.0"
+        "symfony/config": "^8.1",
+        "symfony/dependency-injection": "^8.1",
+        "symfony/form": "^8.1",
+        "symfony/http-foundation": "^8.1",
+        "symfony/http-kernel": "^8.1",
+        "symfony/options-resolver": "^8.1",
+        "symfony/property-access": "^8.1",
+        "symfony/validator": "^8.1",
+        "ibexa/core": "~6.0.x-dev"
     },
     "require-dev": {
         "phpunit/phpunit": "^12.0",
@@ -48,9 +48,7 @@
     "scripts": {
         "test": "@php vendor/bin/phpunit --colors=always"
     },
-    "extra": {
-        "branch-alias": {
-            "dev-master": "5.x-dev"
-        }
+    "replace": {
+        "netgen/ibexa-forms-bundle": "*"
     }
 }

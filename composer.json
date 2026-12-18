@@ -49,6 +49,11 @@
         "test": "@php vendor/bin/phpunit --colors=always"
     },
     "replace": {
-        "netgen/ibexa-forms-bundle": "*"
+        "netgen/ibexa-forms-bundle": "self.version"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-ibexa6": "6.0.x-dev"
+        }
     }
 }

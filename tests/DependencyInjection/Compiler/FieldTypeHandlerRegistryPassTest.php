@@ -19,8 +19,8 @@ final class FieldTypeHandlerRegistryPassTest extends AbstractCompilerPassTestCas
         $this->setDefinition('netgen.ibexa_forms.form.fieldtype_handler_registry', $registry);
 
         $handler = new Definition();
-        $handler->addTag('netgen.ibexa_forms.form.fieldtype_handler', ['alias' => 'eztext']);
-        $this->setDefinition('netgen.ibexa_forms.form.fieldtype_handler.eztext', $handler);
+        $handler->addTag('netgen.ibexa_forms.form.fieldtype_handler', ['alias' => 'ibexa_text']);
+        $this->setDefinition('netgen.ibexa_forms.form.fieldtype_handler.ibexa_text', $handler);
 
         $this->compile();
 
@@ -28,8 +28,8 @@ final class FieldTypeHandlerRegistryPassTest extends AbstractCompilerPassTestCas
             'netgen.ibexa_forms.form.fieldtype_handler_registry',
             'register',
             [
-                'eztext',
-                new Reference('netgen.ibexa_forms.form.fieldtype_handler.eztext'),
+                'ibexa_text',
+                new Reference('netgen.ibexa_forms.form.fieldtype_handler.ibexa_text'),
             ]
         );
     }
@@ -44,7 +44,7 @@ final class FieldTypeHandlerRegistryPassTest extends AbstractCompilerPassTestCas
 
         $handler = new Definition();
         $handler->addTag('netgen.ibexa_forms.form.fieldtype_handler');
-        $this->setDefinition('netgen.ibexa_forms.form.fieldtype_handler.eztext', $handler);
+        $this->setDefinition('netgen.ibexa_forms.form.fieldtype_handler.ibexa_text', $handler);
 
         $this->compile();
 
@@ -52,7 +52,7 @@ final class FieldTypeHandlerRegistryPassTest extends AbstractCompilerPassTestCas
             'netgen.ibexa_forms.form.fieldtype_handler_registry',
             'register',
             [
-                new Reference('netgen.ibexa_forms.form.fieldtype_handler.eztext'),
+                new Reference('netgen.ibexa_forms.form.fieldtype_handler.ibexa_text'),
             ]
         );
     }

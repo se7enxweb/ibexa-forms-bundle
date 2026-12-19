@@ -37,7 +37,7 @@ final class InformationCollectionMapperTest extends TestCase
                         ->getMock();
 
         $this->registry = new FieldTypeHandlerRegistry();
-        $this->registry->register('eztext', $this->handler);
+        $this->registry->register('ibexa_text', $this->handler);
 
         $this->mapper = new InformationCollectionMapper($this->registry, $this->propertyAccessor);
     }
@@ -56,9 +56,9 @@ final class InformationCollectionMapperTest extends TestCase
                     [
                         new FieldDefinition(
                             [
-                                'id' => 'id',
+                                'id' => 123,
                                 'identifier' => 'name',
-                                'fieldTypeIdentifier' => 'eztext',
+                                'fieldTypeIdentifier' => 'ibexa_text',
                                 'defaultValue' => new TextLineValue('Some name'),
                             ]
                         ),
@@ -83,10 +83,7 @@ final class InformationCollectionMapperTest extends TestCase
             ->method('getMapped')
             ->willReturn(true);
 
-        $propertyPath = $this->getMockBuilder('Symfony\Component\PropertyAccess\PropertyPathInterface')
-            ->disableOriginalConstructor()
-            ->onlyMethods(['__toString'])
-            ->getMockForAbstractClass();
+        $propertyPath = $this->createMock('Symfony\Component\PropertyAccess\PropertyPathInterface');
 
         $propertyPath->expects(self::once())
             ->method('__toString')
@@ -132,9 +129,9 @@ final class InformationCollectionMapperTest extends TestCase
                     [
                         new FieldDefinition(
                             [
-                                'id' => 'id',
+                                'id' => 123,
                                 'identifier' => 'test',
-                                'fieldTypeIdentifier' => 'eztext',
+                                'fieldTypeIdentifier' => 'ibexa_text',
                                 'defaultValue' => new TextLineValue('Some name'),
                             ]
                         ),
@@ -155,10 +152,7 @@ final class InformationCollectionMapperTest extends TestCase
             ->method('getMapped')
             ->willReturn(true);
 
-        $propertyPath = $this->getMockBuilder('Symfony\Component\PropertyAccess\PropertyPathInterface')
-            ->disableOriginalConstructor()
-            ->onlyMethods(['__toString'])
-            ->getMockForAbstractClass();
+        $propertyPath = $this->createMock('Symfony\Component\PropertyAccess\PropertyPathInterface');
 
         $propertyPath->expects(self::once())
             ->method('__toString')
@@ -198,9 +192,9 @@ final class InformationCollectionMapperTest extends TestCase
                     [
                         new FieldDefinition(
                             [
-                                'id' => 'id',
+                                'id' => 123,
                                 'identifier' => 'name',
-                                'fieldTypeIdentifier' => 'eztext',
+                                'fieldTypeIdentifier' => 'ibexa_text',
                                 'defaultValue' => new TextLineValue('Some name'),
                             ]
                         ),
@@ -225,10 +219,7 @@ final class InformationCollectionMapperTest extends TestCase
             ->method('getMapped')
             ->willReturn(true);
 
-        $propertyPath = $this->getMockBuilder('Symfony\Component\PropertyAccess\PropertyPathInterface')
-            ->disableOriginalConstructor()
-            ->onlyMethods(['__toString'])
-            ->getMockForAbstractClass();
+        $propertyPath = $this->createMock('Symfony\Component\PropertyAccess\PropertyPathInterface');
 
         $propertyPath->expects(self::once())
             ->method('__toString')
@@ -261,9 +252,9 @@ final class InformationCollectionMapperTest extends TestCase
                     [
                         new FieldDefinition(
                             [
-                                'id' => 'id',
+                                'id' => 123,
                                 'identifier' => 'test',
-                                'fieldTypeIdentifier' => 'eztext',
+                                'fieldTypeIdentifier' => 'ibexa_text',
                                 'defaultValue' => new TextLineValue('Some name'),
                             ]
                         ),
@@ -284,10 +275,7 @@ final class InformationCollectionMapperTest extends TestCase
             ->method('getMapped')
             ->willReturn(true);
 
-        $propertyPath = $this->getMockBuilder('Symfony\Component\PropertyAccess\PropertyPathInterface')
-            ->disableOriginalConstructor()
-            ->onlyMethods(['__toString'])
-            ->getMockForAbstractClass();
+        $propertyPath = $this->createMock('Symfony\Component\PropertyAccess\PropertyPathInterface');
 
         $propertyPath->expects(self::once())
             ->method('__toString')

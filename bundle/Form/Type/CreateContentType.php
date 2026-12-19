@@ -23,7 +23,7 @@ final class CreateContentType extends AbstractContentType
 
         if (!$dataWrapper instanceof DataWrapper) {
             throw new RuntimeException(
-                'Data must be an instance of Netgen\\IbexaFormsBundle\\Form\\DataWrapper'
+                'Data must be an instance of Netgen\IbexaFormsBundle\Form\DataWrapper'
             );
         }
 
@@ -31,15 +31,15 @@ final class CreateContentType extends AbstractContentType
 
         if (!$contentCreateStruct instanceof ContentCreateStruct) {
             throw new RuntimeException(
-                'Data payload must be an instance of Ibexa\\Contracts\\Core\\Repository\\Values\\Content\\ContentCreateStruct'
+                'Data payload must be an instance of Ibexa\Contracts\Core\Repository\Values\Content\ContentCreateStruct'
             );
         }
 
         $builder->setDataMapper($this->dataMapper);
 
         foreach ($contentCreateStruct->contentType->getFieldDefinitions() as $fieldDefinition) {
-            // Users can't be created through Content, if ezuser field is found we simply skip it
-            if ($fieldDefinition->fieldTypeIdentifier === 'ezuser') {
+            // Users can't be created through Content, if ibexa_user field is found we simply skip it
+            if ($fieldDefinition->fieldTypeIdentifier === 'ibexa_user') {
                 continue;
             }
 

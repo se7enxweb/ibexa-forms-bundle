@@ -45,6 +45,6 @@ final class UserUpdateType extends UserType
 
     public function getBlockPrefix(): string
     {
-        return 'ibexa_forms_ezuser_update';
+        return 'ibexa_forms_ibexa_user_update';
     }
 }

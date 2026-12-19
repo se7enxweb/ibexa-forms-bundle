@@ -40,8 +40,8 @@ final class CreateUserMapperTest extends TestCase
                         ->getMock();
 
         $this->registry = new FieldTypeHandlerRegistry();
-        $this->registry->register('eztext', $this->handler);
-        $this->registry->register('ezuser', $this->handler);
+        $this->registry->register('ibexa_text', $this->handler);
+        $this->registry->register('ibexa_user', $this->handler);
 
         $this->mapper = new CreateUserMapper($this->registry, $this->propertyAccessor);
     }
@@ -60,9 +60,9 @@ final class CreateUserMapperTest extends TestCase
                     [
                         new FieldDefinition(
                             [
-                                'id' => 'id',
+                                'id' => 123,
                                 'identifier' => 'name',
-                                'fieldTypeIdentifier' => 'eztext',
+                                'fieldTypeIdentifier' => 'ibexa_text',
                                 'defaultValue' => new TextLineValue('Some name'),
                             ]
                         ),
@@ -87,10 +87,7 @@ final class CreateUserMapperTest extends TestCase
             ->method('getMapped')
             ->willReturn(true);
 
-        $propertyPath = $this->getMockBuilder(PropertyPathInterface::class)
-            ->disableOriginalConstructor()
-            ->onlyMethods(['__toString'])
-            ->getMockForAbstractClass();
+        $propertyPath = $this->createMock(PropertyPathInterface::class);
 
         $propertyPath->expects(self::once())
             ->method('__toString')
@@ -123,9 +120,9 @@ final class CreateUserMapperTest extends TestCase
                     [
                         new FieldDefinition(
                             [
-                                'id' => 'id',
+                                'id' => 123,
                                 'identifier' => 'test',
-                                'fieldTypeIdentifier' => 'eztext',
+                                'fieldTypeIdentifier' => 'ibexa_text',
                                 'defaultValue' => new TextLineValue('Some name'),
                             ]
                         ),
@@ -146,10 +143,7 @@ final class CreateUserMapperTest extends TestCase
             ->method('getMapped')
             ->willReturn(true);
 
-        $propertyPath = $this->getMockBuilder(PropertyPathInterface::class)
-            ->disableOriginalConstructor()
-            ->onlyMethods(['__toString'])
-            ->getMockForAbstractClass();
+        $propertyPath = $this->createMock(PropertyPathInterface::class);
 
         $propertyPath->expects(self::once())
             ->method('__toString')
@@ -177,9 +171,9 @@ final class CreateUserMapperTest extends TestCase
                     [
                         new FieldDefinition(
                             [
-                                'id' => 'id',
+                                'id' => 123,
                                 'identifier' => 'name',
-                                'fieldTypeIdentifier' => 'eztext',
+                                'fieldTypeIdentifier' => 'ibexa_text',
                                 'defaultValue' => new TextLineValue('Some name'),
                             ]
                         ),
@@ -192,7 +186,10 @@ final class CreateUserMapperTest extends TestCase
             ->method('convertFieldValueFromForm')
             ->willReturn(new TextLineValue('Some name'));
 
-        $userCreateStruct = new UserCreateStruct(['contentType' => $contentType]);
+        $userCreateStruct = new UserCreateStruct([
+            'contentType' => $contentType,
+            'mainLanguageCode' => 'eng-GB',
+        ]);
         $data = new DataWrapper($userCreateStruct);
 
         $config = $this->getMockBuilder(FormConfigBuilder::class)
@@ -204,10 +201,7 @@ final class CreateUserMapperTest extends TestCase
             ->method('getMapped')
             ->willReturn(true);
 
-        $propertyPath = $this->getMockBuilder(PropertyPathInterface::class)
-            ->disableOriginalConstructor()
-            ->onlyMethods(['__toString'])
-            ->getMockForAbstractClass();
+        $propertyPath = $this->createMock(PropertyPathInterface::class);
 
         $propertyPath->expects(self::once())
             ->method('__toString')
@@ -251,9 +245,9 @@ final class CreateUserMapperTest extends TestCase
                     [
                         new FieldDefinition(
                             [
-                                'id' => 'id',
+                                'id' => 123,
                                 'identifier' => 'name',
-                                'fieldTypeIdentifier' => 'ezuser',
+                                'fieldTypeIdentifier' => 'ibexa_user',
                                 'defaultValue' => new TextLineValue('Some name'),
                             ]
                         ),
@@ -284,10 +278,7 @@ final class CreateUserMapperTest extends TestCase
             ->method('getMapped')
             ->willReturn(true);
 
-        $propertyPath = $this->getMockBuilder(PropertyPathInterface::class)
-            ->disableOriginalConstructor()
-            ->onlyMethods(['__toString'])
-            ->getMockForAbstractClass();
+        $propertyPath = $this->createMock(PropertyPathInterface::class);
 
         $propertyPath->expects(self::once())
             ->method('__toString')
@@ -333,9 +324,9 @@ final class CreateUserMapperTest extends TestCase
                     [
                         new FieldDefinition(
                             [
-                                'id' => 'id',
+                                'id' => 123,
                                 'identifier' => 'test',
-                                'fieldTypeIdentifier' => 'ezuser',
+                                'fieldTypeIdentifier' => 'ibexa_user',
                                 'defaultValue' => new TextLineValue('Some name'),
                             ]
                         ),
@@ -356,10 +347,7 @@ final class CreateUserMapperTest extends TestCase
             ->method('getMapped')
             ->willReturn(true);
 
-        $propertyPath = $this->getMockBuilder(PropertyPathInterface::class)
-            ->disableOriginalConstructor()
-            ->onlyMethods(['__toString'])
-            ->getMockForAbstractClass();
+        $propertyPath = $this->createMock(PropertyPathInterface::class);
 
         $propertyPath->expects(self::once())
             ->method('__toString')

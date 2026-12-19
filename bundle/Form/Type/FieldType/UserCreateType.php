@@ -52,6 +52,6 @@ final class UserCreateType extends UserType
 
     public function getBlockPrefix(): string
     {
-        return 'ibexa_forms_ezuser_create';
+        return 'ibexa_forms_ibexa_user_create';
     }
 }

@@ -19,15 +19,8 @@
     ],
     "require": {
         "php": "^8.3",
-        "symfony/config": "^7.3",
-        "symfony/dependency-injection": "^7.3",
-        "symfony/form": "^7.3",
-        "symfony/http-foundation": "^7.3",
-        "symfony/http-kernel": "^7.3",
-        "symfony/options-resolver": "^7.3",
-        "symfony/property-access": "^7.3",
-        "symfony/validator": "^7.3",
-        "ibexa/core": "^5.0"
+        "se7enxweb/synergy": "~7.4.29",
+        "se7enxweb/exponential-platform-dxp-core": "^5.1.4"
     },
     "replace": {
         "netgen/ibexa-forms-bundle": "self.version"

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Netgen\Bundle\IbexaFormsBundle\Form\DataMapper;
 
+use Ibexa\Core\Repository\Values\Content\ContentCreateStruct;
 use Netgen\Bundle\IbexaFormsBundle\Form\DataMapper;
 use Netgen\Bundle\IbexaFormsBundle\Form\DataWrapper;
 use RuntimeException;
@@ -17,7 +18,7 @@ final class CreateContentMapper extends DataMapper
 {
     protected function mapToForm(FormInterface $form, DataWrapper $data, PropertyPathInterface $propertyPath): void
     {
-        /** @var \Ibexa\Core\Repository\Values\Content\ContentCreateStruct $contentCreateStruct */
+        /** @var ContentCreateStruct $contentCreateStruct */
         $contentCreateStruct = $data->payload;
         $contentType = $contentCreateStruct->contentType;
 
@@ -43,7 +44,7 @@ final class CreateContentMapper extends DataMapper
 
     protected function mapFromForm(FormInterface $form, DataWrapper $data, PropertyPathInterface $propertyPath): void
     {
-        /** @var \Ibexa\Core\Repository\Values\Content\ContentCreateStruct $contentCreateStruct */
+        /** @var ContentCreateStruct $contentCreateStruct */
         $contentCreateStruct = $data->payload;
         $contentType = $contentCreateStruct->contentType;
 

@@ -19,15 +19,8 @@
     ],
     "require": {
         "php": "^7.4 || ^8.0",
-        "symfony/config": "^5.4",
-        "symfony/dependency-injection": "^5.4",
-        "symfony/form": "^5.4",
-        "symfony/http-foundation": "^5.4",
-        "symfony/http-kernel": "^5.4",
-        "symfony/options-resolver": "^5.4",
-        "symfony/property-access": "^5.4",
-        "symfony/validator": "^5.4",
-        "ibexa/core": "^4.0"
+        "se7enxweb/synergy": "~5.4.61",
+        "se7enxweb/exponential-platform-dxp-core": "^4.6.33.1"
     },
     "replace": {
         "netgen/ibexa-forms-bundle": "self.version"

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Netgen\Bundle\IbexaFormsBundle\Form\DataMapper;
 
+use Ibexa\Core\Repository\Values\User\UserCreateStruct;
 use Netgen\Bundle\IbexaFormsBundle\Form\DataMapper;
 use Netgen\Bundle\IbexaFormsBundle\Form\DataWrapper;
 use RuntimeException;
@@ -17,7 +18,7 @@ final class CreateUserMapper extends DataMapper
 {
     protected function mapToForm(FormInterface $form, DataWrapper $data, PropertyPathInterface $propertyPath): void
     {
-        /** @var \Ibexa\Core\Repository\Values\User\UserCreateStruct $userCreateStruct */
+        /** @var UserCreateStruct $userCreateStruct */
         $userCreateStruct = $data->payload;
         $contentType = $userCreateStruct->contentType;
 

@@ -6,6 +6,7 @@ namespace Netgen\Bundle\IbexaFormsBundle\Form;
 
 use OutOfBoundsException;
 use RuntimeException;
+
 use function gettype;
 use function is_callable;
 
@@ -30,7 +31,7 @@ final class FieldTypeHandlerRegistry
     /**
      * Register a $service for FieldType $identifier.
      *
-     * @param \Netgen\Bundle\IbexaFormsBundle\Form\FieldTypeHandlerInterface|callable $handler
+     * @param FieldTypeHandlerInterface|callable $handler
      */
     public function register(string $identifier, $handler): void
     {
@@ -40,8 +41,8 @@ final class FieldTypeHandlerRegistry
     /**
      * Returns a FieldTypeHandlerInterface for FieldType $identifier.
      *
-     * @throws \OutOfBoundsException
-     * @throws \RuntimeException When type is not a FieldTypeHandlerInterface instance nor a callable factory
+     * @throws OutOfBoundsException
+     * @throws RuntimeException When type is not a FieldTypeHandlerInterface instance nor a callable factory
      */
     public function get(string $identifier): FieldTypeHandlerInterface
     {

@@ -11,16 +11,15 @@ use Ibexa\Core\FieldType\BinaryFile\Value as FileValue;
 use Netgen\Bundle\IbexaFormsBundle\Form\FieldTypeHandler;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\Validator\Constraints;
 
 final class BinaryFile extends FieldTypeHandler
 {
-    public function convertFieldValueToForm(Value $value, ?FieldDefinition $fieldDefinition = null): void
-    {
-    }
+    public function convertFieldValueToForm(Value $value, ?FieldDefinition $fieldDefinition = null): void {}
 
     /**
-     * @param \Symfony\Component\HttpFoundation\File\UploadedFile|null $data
+     * @param UploadedFile|null $data
      */
     public function convertFieldValueFromForm($data): ?FileValue
     {

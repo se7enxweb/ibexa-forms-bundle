@@ -17,6 +17,7 @@ use Netgen\Bundle\IbexaFormsBundle\Form\Type\UpdateContentType;
 use Netgen\Bundle\IbexaFormsBundle\Form\Type\UpdateUserType;
 use RuntimeException;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
+use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -38,7 +39,7 @@ final class DemoController extends Controller
         $data = new DataWrapper($contentCreateStruct, $contentCreateStruct->contentType);
 
         // No method to create named builder in framework controller
-        /** @var \Symfony\Component\Form\FormBuilderInterface $formBuilder */
+        /** @var FormBuilderInterface $formBuilder */
         $formBuilder = $this->container->get('form.factory')->createBuilder(CreateContentType::class, $data);
         // Adding controls as Ibexa Forms Bundle does not do that by itself
         $formBuilder->add('save', SubmitType::class, ['label' => 'Publish']);
@@ -64,6 +65,7 @@ final class DemoController extends Controller
                 $repository->commit();
             } catch (Exception $e) {
                 $repository->rollback();
+
                 // @todo do something else if needed
                 throw $e;
             }
@@ -103,13 +105,13 @@ final class DemoController extends Controller
         $data = new DataWrapper($contentUpdateStruct, $contentType, $content);
 
         // No method to create named builder in framework controller
-        /** @var \Symfony\Component\Form\FormBuilderInterface $formBuilder */
+        /** @var FormBuilderInterface $formBuilder */
         $formBuilder = $this->container->get('form.factory')->createBuilder(UpdateContentType::class, $data);
         // Adding controls as Ibexa Forms Bundle does not do that by itself
         $formBuilder->add('save', SubmitType::class, ['label' => 'Update']);
 
         $form = $formBuilder->getForm();
-        //$form = $this->createForm(UpdateContentType::class, $data);
+        // $form = $this->createForm(UpdateContentType::class, $data);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
@@ -126,6 +128,7 @@ final class DemoController extends Controller
                 $repository->commit();
             } catch (Exception $e) {
                 $repository->rollback();
+
                 // @todo do something else if needed
                 throw $e;
             }
@@ -174,7 +177,7 @@ final class DemoController extends Controller
         $data = new DataWrapper($userCreateStruct, $userCreateStruct->contentType);
 
         // No method to create named builder in framework controller
-        /** @var \Symfony\Component\Form\FormBuilderInterface $formBuilder */
+        /** @var FormBuilderInterface $formBuilder */
         $formBuilder = $this->container->get('form.factory')->createBuilder(CreateUserType::class, $data);
         // Adding controls as Ibexa Forms Bundle does not do that by itself
         $formBuilder->add('save', SubmitType::class, ['label' => 'Publish']);
@@ -262,7 +265,7 @@ final class DemoController extends Controller
         $data = new DataWrapper($userUpdateStruct, $contentType, $user);
 
         // No method to create named builder in framework controller
-        /** @var \Symfony\Component\Form\FormBuilderInterface $formBuilder */
+        /** @var FormBuilderInterface $formBuilder */
         $formBuilder = $this->container->get('form.factory')->createBuilder(UpdateUserType::class, $data);
         // Adding controls as Ibexa Forms Bundle does not do that by itself
         $formBuilder->add('save', SubmitType::class, ['label' => 'Update']);
@@ -311,7 +314,7 @@ final class DemoController extends Controller
         $data = new DataWrapper($informationCollection, $contentType);
 
         // No method to create named builder in framework controller
-        /** @var \Symfony\Component\Form\FormBuilderInterface $formBuilder */
+        /** @var FormBuilderInterface $formBuilder */
         $formBuilder = $this->container->get('form.factory')->createBuilder(InformationCollectionType::class, $data);
         // Adding controls as Ibexa Forms Bundle does not do that by itself
         $formBuilder->add('save', SubmitType::class, ['label' => 'Publish']);

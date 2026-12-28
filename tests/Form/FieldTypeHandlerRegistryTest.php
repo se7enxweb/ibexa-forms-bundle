@@ -65,4 +65,12 @@ final class FieldTypeHandlerRegistryTest extends TestCase
 
         self::assertSame($handlerData, $registry->get('some_handler'));
     }
+
+    public function testItKnowsItsHandlers(): void
+    {
+        $registry = new FieldTypeHandlerRegistry(['some_handler' => new Handler()]);
+
+        self::assertTrue($registry->has('some_handler'));
+        self::assertFalse($registry->has('other_handler'));
+    }
 }

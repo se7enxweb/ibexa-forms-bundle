@@ -204,6 +204,13 @@ final class UpdateUserTypeTest extends TestCase
                                 'fieldTypeIdentifier' => 'field_type',
                             ]
                         ),
+                        new FieldDefinition(
+                            [
+                                'id' => 'other_id',
+                                'identifier' => 'without_form',
+                                'fieldTypeIdentifier' => 'field_type_without_handler',
+                            ]
+                        ),
                     ]
                 ),
             ]

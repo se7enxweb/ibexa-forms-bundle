@@ -62,6 +62,11 @@ final class UpdateUserType extends AbstractContentType
         $builder->setDataMapper($this->dataMapper);
 
         foreach ($contentType->getFieldDefinitions() as $fieldDefinition) {
+            // E.g. the two-step sign-in Exponential keeps in the user: the field has no form and is left as it is
+            if (!$this->fieldTypeHandlerRegistry->has($fieldDefinition->fieldTypeIdentifier)) {
+                continue;
+            }
+
             $languageCode = $userUpdateStruct->contentUpdateStruct->initialLanguageCode;
             $handler = $this->fieldTypeHandlerRegistry->get($fieldDefinition->fieldTypeIdentifier);
 

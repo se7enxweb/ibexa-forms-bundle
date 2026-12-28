@@ -103,7 +103,7 @@ final class FloatHandlerTest extends TestCase
             'required' => true,
             'constraints' => [
                 new Constraints\NotBlank(),
-                new Constraints\Range(['min' => 4, 'max' => 10]),
+                new Constraints\Range(min: 4, max: 10),
             ],
             'ibexa_forms' => [
                 'description' => null,
@@ -134,7 +134,7 @@ final class FloatHandlerTest extends TestCase
             'required' => true,
             'constraints' => [
                 new Constraints\NotBlank(),
-                new Constraints\Range(['min' => 4, 'max' => 10]),
+                new Constraints\Range(min: 4, max: 10),
             ],
             'ibexa_forms' => [
                 'description' => null,
@@ -167,7 +167,7 @@ final class FloatHandlerTest extends TestCase
             'required' => true,
             'constraints' => [
                 new Constraints\NotBlank(),
-                new Constraints\Range(['min' => 4, 'max' => 10]),
+                new Constraints\Range(min: 4, max: 10),
             ],
             'ibexa_forms' => [
                 'description' => null,

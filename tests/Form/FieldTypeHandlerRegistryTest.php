@@ -32,7 +32,7 @@ final class FieldTypeHandlerRegistryTest extends TestCase
     {
         $this->expectException(RuntimeException::class);
 
-        $registry = new FieldTypeHandlerRegistry(['some_handler' => static function () {}]);
+        $registry = new FieldTypeHandlerRegistry(['some_handler' => static function (): void {}]);
         $registry->get('some_handler');
     }
 
@@ -64,5 +64,13 @@ final class FieldTypeHandlerRegistryTest extends TestCase
         $registry = new FieldTypeHandlerRegistry(['some_handler' => $handler]);
 
         self::assertSame($handlerData, $registry->get('some_handler'));
+    }
+
+    public function testItKnowsItsHandlers(): void
+    {
+        $registry = new FieldTypeHandlerRegistry(['some_handler' => new Handler()]);
+
+        self::assertTrue($registry->has('some_handler'));
+        self::assertFalse($registry->has('other_handler'));
     }
 }

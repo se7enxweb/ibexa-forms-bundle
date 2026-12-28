@@ -26,45 +26,35 @@ abstract class UserType extends AbstractType
 
         if ($passwordValidator['requireAtLeastOneUpperCaseCharacter'] ?? false) {
             $passwordConstraints[] = new Constraints\Regex(
-                [
-                    'pattern' => '/[A-Z]+/',
-                    'message' => 'Password must contain at least one upper-case character',
-                ]
+                pattern: '/[A-Z]+/',
+                message: 'Password must contain at least one upper-case character',
             );
         }
 
         if ($passwordValidator['requireAtLeastOneLowerCaseCharacter'] ?? false) {
             $passwordConstraints[] = new Constraints\Regex(
-                [
-                    'pattern' => '/[a-z]+/',
-                    'message' => 'Password must contain at least one lower-case character',
-                ]
+                pattern: '/[a-z]+/',
+                message: 'Password must contain at least one lower-case character',
             );
         }
 
         if ($passwordValidator['requireAtLeastOneNumericCharacter'] ?? false) {
             $passwordConstraints[] = new Constraints\Regex(
-                [
-                    'pattern' => '/\d+/',
-                    'message' => 'Password must contain at least one numeric character',
-                ]
+                pattern: '/\d+/',
+                message: 'Password must contain at least one numeric character',
             );
         }
 
         if ($passwordValidator['requireAtLeastOneNonAlphanumericCharacter'] ?? false) {
             $passwordConstraints[] = new Constraints\Regex(
-                [
-                    'pattern' => '/\W+/',
-                    'message' => 'Password must contain at least one non-alphanumeric character',
-                ]
+                pattern: '/\W+/',
+                message: 'Password must contain at least one non-alphanumeric character',
             );
         }
 
         if (($passwordValidator['minLength'] ?? 0) > 0) {
             $passwordConstraints[] = new Constraints\Length(
-                [
-                    'min' => $passwordValidator['minLength'],
-                ]
+                min: $passwordValidator['minLength'],
             );
         }
 

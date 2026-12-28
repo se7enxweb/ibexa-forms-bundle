@@ -44,9 +44,7 @@ final class Image extends FieldTypeHandler
 
         if ($maxFileSize !== false) {
             $options['constraints'][] = new Constraints\File(
-                [
-                    'maxSize' => $maxFileSize,
-                ]
+                maxSize: $maxFileSize,
             );
         }
 

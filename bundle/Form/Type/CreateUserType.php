@@ -38,6 +38,11 @@ final class CreateUserType extends AbstractContentType
         $builder->setDataMapper($this->dataMapper);
 
         foreach ($userCreateStruct->contentType->getFieldDefinitions() as $fieldDefinition) {
+            // E.g. the two-step sign-in Exponential keeps in the user: the field has no form and is left as it is
+            if (!$this->fieldTypeHandlerRegistry->has($fieldDefinition->fieldTypeIdentifier)) {
+                continue;
+            }
+
             $handler = $this->fieldTypeHandlerRegistry->get($fieldDefinition->fieldTypeIdentifier);
             $handler->buildFieldCreateForm($builder, $fieldDefinition, $userCreateStruct->mainLanguageCode);
         }

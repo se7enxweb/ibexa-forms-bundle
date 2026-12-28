@@ -38,6 +38,11 @@ final class FieldTypeHandlerRegistry
         $this->map[$identifier] = $handler;
     }
 
+    public function has(string $identifier): bool
+    {
+        return isset($this->map[$identifier]);
+    }
+
     /**
      * Returns a FieldTypeHandlerInterface for FieldType $identifier.
      *

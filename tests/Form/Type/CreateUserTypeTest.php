@@ -97,6 +97,13 @@ final class CreateUserTypeTest extends TestCase
                                 'fieldTypeIdentifier' => 'field_type',
                             ]
                         ),
+                        new FieldDefinition(
+                            [
+                                'id' => 124,
+                                'identifier' => 'without_form',
+                                'fieldTypeIdentifier' => 'field_type_without_handler',
+                            ]
+                        ),
                     ]
                 ),
             ]

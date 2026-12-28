@@ -46,9 +46,7 @@ final class BinaryFile extends FieldTypeHandler
 
         if ($maxFileSize !== false) {
             $options['constraints'][] = new Constraints\File(
-                [
-                    'maxSize' => $maxFileSize * Constraints\FileValidator::MB_BYTES,
-                ]
+                maxSize: $maxFileSize * Constraints\FileValidator::MB_BYTES,
             );
         }
 

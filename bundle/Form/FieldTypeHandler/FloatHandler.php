@@ -62,7 +62,7 @@ final class FloatHandler extends FieldTypeHandler
             }
 
             if (!empty($rangeConstraints)) {
-                $options['constraints'][] = new Assert\Range($rangeConstraints);
+                $options['constraints'][] = new Assert\Range(...$rangeConstraints);
             }
         }
 

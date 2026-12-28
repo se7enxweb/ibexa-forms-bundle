@@ -52,7 +52,7 @@ final class TextLine extends FieldTypeHandler
             }
 
             if (!empty($lengthConstraints)) {
-                $options['constraints'][] = new Constraints\Length($lengthConstraints);
+                $options['constraints'][] = new Constraints\Length(...$lengthConstraints);
             }
         }
 

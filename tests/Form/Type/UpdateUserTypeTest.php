@@ -203,7 +203,7 @@ final class UpdateUserTypeTest extends TestCase
                         ),
                         new FieldDefinition(
                             [
-                                'id' => 'other_id',
+                                'id' => 124,
                                 'identifier' => 'without_form',
                                 'fieldTypeIdentifier' => 'field_type_without_handler',
                             ]

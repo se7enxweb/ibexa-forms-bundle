@@ -39,9 +39,7 @@ final class Isbn extends FieldTypeHandler
 
         if ($fieldDefinition->fieldSettings['isISBN13'] ?? true) {
             $options['constraints'][] = new Constraints\Isbn(
-                [
-                    'type' => 'isbn13',
-                ]
+                type: 'isbn13',
             );
         } else {
             $options['constraints'][] = new Constraints\Isbn();

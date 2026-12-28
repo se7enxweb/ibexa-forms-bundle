@@ -98,7 +98,7 @@ final class IntegerHandlerTest extends TestCase
             'required' => true,
             'constraints' => [
                 new Constraints\NotBlank(),
-                new Constraints\Range(['min' => 4, 'max' => 10]),
+                new Constraints\Range(min: 4, max: 10),
             ],
             'data' => 5,
             'ibexa_forms' => [
@@ -135,7 +135,7 @@ final class IntegerHandlerTest extends TestCase
             'required' => true,
             'constraints' => [
                 new Constraints\NotBlank(),
-                new Constraints\Range(['min' => 4, 'max' => 10]),
+                new Constraints\Range(min: 4, max: 10),
             ],
             'ibexa_forms' => [
                 'description' => null,
@@ -174,7 +174,7 @@ final class IntegerHandlerTest extends TestCase
             'required' => true,
             'constraints' => [
                 new Constraints\NotBlank(),
-                new Constraints\Range(['min' => 4, 'max' => 10]),
+                new Constraints\Range(min: 4, max: 10),
             ],
             'ibexa_forms' => [
                 'description' => null,

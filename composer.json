@@ -18,7 +18,7 @@
         }
     ],
     "require": {
-        "php": ">=8.5",
+        "php": ">=8.4.1",
         "se7enxweb/exponential-platform-dxp-core": "^6.0.0.2",
         "se7enxweb/synergy": "~8.2.5"
     },

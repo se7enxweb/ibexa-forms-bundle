@@ -5,7 +5,9 @@ on:
     branches:
       - 'master'
       - '[0-9].[0-9]+'
+      - 'ibexa6'
   pull_request: ~
+  workflow_dispatch: ~
 
 jobs:
   php-cs-fixer:

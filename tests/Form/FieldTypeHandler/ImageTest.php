@@ -78,7 +78,7 @@ final class ImageTest extends TestCase
     }
 
     #[DataProvider('provideFileSizeLimitIsInMegabytesCases')]
-    public function testFileSizeLimitIsInMegabytes(float|int|null $limit, ?int $expected): void
+    public function testFileSizeLimitIsInMegabytes(null|float|int $limit, ?int $expected): void
     {
         $options = [];
         $formBuilder = $this->getMockBuilder(FormBuilder::class)
@@ -96,7 +96,7 @@ final class ImageTest extends TestCase
 
         $fieldDefinition = new FieldDefinition(
             [
-                'id' => 'id',
+                'id' => 123,
                 'identifier' => 'identifier',
                 'isRequired' => false,
                 'descriptions' => ['fre-FR' => 'fre-FR'],

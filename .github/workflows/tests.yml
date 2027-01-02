@@ -27,6 +27,10 @@ jobs:
           php-version: ${{ matrix.php }}
           coverage: none
 
+      # setup-php switches the security check of Composer off
+      - name: Keep the security check of Composer on
+        run: echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+
       - run: composer --version
       - run: composer validate --strict
 

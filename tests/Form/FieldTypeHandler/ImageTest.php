@@ -9,8 +9,10 @@ use Ibexa\Core\Repository\Values\ContentType\FieldDefinition;
 use Netgen\Bundle\IbexaFormsBundle\Form\FieldTypeHandler;
 use Netgen\Bundle\IbexaFormsBundle\Form\FieldTypeHandler\Image;
 use Netgen\Bundle\IbexaFormsBundle\Tests\Form\Mock\FileMock;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Form\FormBuilder;
+use Symfony\Component\Validator\Constraints\File;
 
 final class ImageTest extends TestCase
 {
@@ -73,5 +75,59 @@ final class ImageTest extends TestCase
 
         $image = new Image();
         $image->buildFieldCreateForm($formBuilder, $fieldDefinition, $languageCode);
+    }
+
+    #[DataProvider('provideFileSizeLimitIsInMegabytesCases')]
+    public function testFileSizeLimitIsInMegabytes(null|float|int $limit, ?int $expected): void
+    {
+        $options = [];
+        $formBuilder = $this->getMockBuilder(FormBuilder::class)
+            ->disableOriginalConstructor()
+            ->onlyMethods(['add'])
+            ->getMock();
+
+        $formBuilder->method('add')->willReturnCallback(
+            static function (string $child, ?string $type = null, array $childOptions = []) use (&$options, $formBuilder): FormBuilder {
+                $options[$child] = $childOptions;
+
+                return $formBuilder;
+            }
+        );
+
+        $fieldDefinition = new FieldDefinition(
+            [
+                'id' => 123,
+                'identifier' => 'identifier',
+                'isRequired' => false,
+                'descriptions' => ['fre-FR' => 'fre-FR'],
+                'names' => ['fre-FR' => 'fre-FR'],
+                'validatorConfiguration' => ['FileSizeValidator' => ['maxFileSize' => $limit]],
+            ]
+        );
+
+        (new Image())->buildFieldCreateForm($formBuilder, $fieldDefinition, 'eng-GB');
+
+        $limits = [];
+        foreach ($options['identifier']['constraints'] ?? [] as $constraint) {
+            if ($constraint instanceof File) {
+                $limits[] = $constraint->maxSize;
+            }
+        }
+
+        self::assertSame($expected === null ? [] : [$expected], $limits);
+    }
+
+    /**
+     * @return iterable<string, array{float|int|null, int|null}>
+     */
+    public static function provideFileSizeLimitIsInMegabytesCases(): iterable
+    {
+        yield 'decimal number, as the core returns it' => [2.0, 2097152];
+
+        yield 'half a megabyte' => [0.5, 524288];
+
+        yield 'whole number' => [1, 1048576];
+
+        yield 'no limit' => [null, null];
     }
 }

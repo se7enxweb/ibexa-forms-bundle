@@ -77,7 +77,7 @@ final class ImageTest extends TestCase
         $image->buildFieldCreateForm($formBuilder, $fieldDefinition, $languageCode);
     }
 
-    #[DataProvider('provideFileSizeLimitCases')]
+    #[DataProvider('provideFileSizeLimitIsInMegabytesCases')]
     public function testFileSizeLimitIsInMegabytes(float|int|null $limit, ?int $expected): void
     {
         $options = [];
@@ -120,7 +120,7 @@ final class ImageTest extends TestCase
     /**
      * @return iterable<string, array{float|int|null, int|null}>
      */
-    public static function provideFileSizeLimitCases(): iterable
+    public static function provideFileSizeLimitIsInMegabytesCases(): iterable
     {
         yield 'decimal number, as the core returns it' => [2.0, 2097152];
 
